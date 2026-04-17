@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Манюне ❤️</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            background: linear-gradient(135deg, #3E2723, #F4C9D6, #F4C9D6, #3E2723); 
+            min-height: 100vh; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            margin: 0; 
+            padding: 20px; 
+            box-sizing: border-box;
+            animation: pulse 2s infinite; 
+        }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.8; } }
+        #login, #content { 
+            background: rgba(255,255,255,0.95); 
+            padding: 30px 20px; 
+            border-radius: 20px; 
+            text-align: center; 
+            box-shadow: 0 10px 30px rgba(62,39,35,0.3); 
+            max-width: 90vw;
+            width: 100%; 
+            box-sizing: border-box;
+        }
+        #login h2 { color: #3E2723; margin: 10px 0 25px 0; font-size: 1.3em; }
+        input { 
+            padding: 20px; 
+            font-size: 20px; 
+            font-weight: bold;
+            text-align: center;
+            border: 3px solid #F4C9D6; 
+            border-radius: 15px; 
+            width: 80%; 
+            max-width: 300px;
+            margin: 0 auto 15px; 
+            display: block;
+            font-family: Arial, sans-serif; 
+            background: #F4C9D6;
+            color: #3E2723;
+        }
+        button { 
+            padding: 15px 30px; 
+            font-size: 18px;
+            background: #F4C9D6; 
+            color: #3E2723; 
+            border: 2px solid #3E2723; 
+            border-radius: 10px; 
+            cursor: pointer; 
+            width: 100%; 
+            max-width: 280px;
+        }
+        button:hover { 
+            background: #3E2723; 
+            color: #F4C9D6; 
+        }
+        #error { 
+            color: #ff4757; 
+            font-size: 1.1em; 
+            margin: 10px 0; 
+            font-weight: bold;
+            min-height: 30px;
+        }
+        h1 { 
+            font-size: 2.5em; 
+            color: #3E2723; 
+            margin: 20px 0; 
+            text-shadow: 2px 2px 4px rgba(244,201,214,0.5); 
+            animation: bounce 1s infinite; 
+        }
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% { transform: translateY(0); } 40% { transform: translateY(-10px); } 60% { transform: translateY(-5px); } }
+        img { 
+            max-width: 90%; 
+            max-height: 300px; 
+            width: auto; 
+            height: auto;
+            border-radius: 20px; 
+            box-shadow: 0 10px 30px rgba(62,39,35,0.4); 
+            margin: 15px auto; 
+            display: block;
+        }
+        p { 
+            font-size: 1.2em; 
+            line-height: 1.5;
+            color: #3E2723; 
+            margin: 0 10px 20px;
+        }
+        /* Мобильные */
+        @media (max-width: 600px) {
+            body { padding: 10px; animation-duration: 3s; }
+            #login, #content { padding: 25px 15px; }
+            h1 { font-size: 2em; }
+            p { font-size: 1.1em; }
+            img { max-height: 250px; }
+            input { font-size: 18px; padding: 18px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Первая страница -->
+    <div id="login">
+        <img src="paroll.jpg" alt="Месяц на фото">
+        <h2>🔐 Месяц с этой фотки</h2>
+        <input type="password" id="pass" placeholder="">
+        <div id="error"></div>
+        <button onclick="checkPass()">Открыть ❤️</button>
+    </div>
+
+    <!-- Вторая страница -->
+    <div id="content" style="display:none;">
+        <img src="molod.jpg" alt="Илья">
+        <h1>Ильяя! 🔥</h1>
+        <p>Воот такой вот ты молодец, а теперь пора разьебываться на степпере 😜</p>
+    </div>
+
+    <script>
+        function checkPass() {
+            const pass = document.getElementById('pass').value.toLowerCase().trim();
+            const errorDiv = document.getElementById('error');
+            
+            if (pass === 'август') {
+                errorDiv.textContent = ''; // Очищаем ошибку
+                document.getElementById('login').style.display = 'none';
+                document.getElementById('content').style.display = 'block';
+            } else {
+                errorDiv.textContent = 'все хуйня давай по новой';
+                document.getElementById('pass').value = '';
+                document.getElementById('pass').focus();
+            }
+        }
+        // Enter работает
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') checkPass();
+        });
+    </script>
+</body>
+</html>
